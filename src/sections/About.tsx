@@ -1,5 +1,5 @@
 import Image from "next/image";
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import FadeIn from "@/components/animations/fadeIn";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";

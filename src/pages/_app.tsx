@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Head from 'next/head';
 import "@/styles/globals.css";
+import "highlight.js/styles/github-dark.css";
 import type { AppProps } from "next/app";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { Analytics } from '@vercel/analytics/react';

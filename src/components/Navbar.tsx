@@ -1,6 +1,6 @@
-import ThemeContext from "@/contexts/ThemeContext"
-import { useContext, useState } from "react";
+import { useState } from "react";
 import Link from 'next/link'
+import { useRouter } from "next/router";
 import { RxHamburgerMenu } from "react-icons/rx";
 import gsap from "gsap";
 import { ScrollToPlugin } from "gsap/dist/ScrollToPlugin";
@@ -15,6 +15,7 @@ const NavLink = ({
   href: string
 }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const router = useRouter();
 
   const handleHover = () => {
     setIsHovered(true);
@@ -24,14 +25,20 @@ const NavLink = ({
     setIsHovered(false);
   };
 
+  const handleNavigate = () => {
+    if (router.pathname === "/") {
+      gsap.to(window, { duration: 2, scrollTo: { y: href, offsetY: 150 }, ease: "circ.out" });
+    } else {
+      router.push(`/${href}`);
+    }
+  };
+
   return (
     <div
       onMouseEnter={handleHover}
       onMouseLeave={handleMouseLeave}
       className="text-xl text-dark-text hover:cursor-pointer"
-      onClick={() => {
-        gsap.to(window, { duration: 2, scrollTo: { y: href, offsetY: 150 }, ease: "circ.out"});
-      }}
+      onClick={handleNavigate}
     >
       <div className="flex flex-col justify-between">
         <div className={`w-full h-0.5 rounded-full bg-dark-section bg-white transition-all duration-300 ${ isHovered ? "scale-100" : "scale-0" }`}/>
@@ -44,7 +51,7 @@ const NavLink = ({
   )
 }
 
-const ContactLink = ({
+const RouteLink = ({
   children,
   href
 }: {
@@ -53,12 +60,48 @@ const ContactLink = ({
 }) => {
   const [isHovered, setIsHovered] = useState(false);
 
+  return (
+    <Link
+      href={href}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className="text-xl text-dark-text hover:cursor-pointer"
+    >
+      <div className="flex flex-col justify-between">
+        <div className={`w-full h-0.5 rounded-full bg-white transition-all duration-300 ${isHovered ? "scale-100" : "scale-0"}`} />
+        <div className={`transition-all duration-500 my-0.5 ${isHovered ? 'tracking-widest text-dark-accent font-bold' : ''}`}>
+          {children}
+        </div>
+        <div className={`w-full h-0.5 rounded-full bg-white transition-all duration-300 ${isHovered ? "scale-100" : "scale-0"}`} />
+      </div>
+    </Link>
+  )
+}
+
+const ContactLink = ({
+  children,
+  href
+}: {
+  children: React.ReactNode
+  href: string
+}) => {
+  const [isHovered, setIsHovered] = useState(false);
+  const router = useRouter();
+
   const handleHover = () => {
     setIsHovered(true);
   };
 
   const handleMouseLeave = () => {
     setIsHovered(false);
+  };
+
+  const handleNavigate = () => {
+    if (router.pathname === "/") {
+      gsap.to(window, { duration: 2, scrollTo: { y: href, offsetY: 150 }, ease: "circ.out" });
+    } else {
+      router.push(`/${href}`);
+    }
   };
 
   return (
@@ -69,15 +112,13 @@ const ContactLink = ({
         before:absolute before:h-[500%] before:-z-10 before:transition-all before:duration-300
         relative overflow-hidden text-xl flex justify-center align-middle items-center transition-all duration-500 rounded-lg px-3
         after:absolute after:inset-0.5 after:bg-dark-background after:rounded-lg after:-z-10
-        ${isHovered ? 
+        ${isHovered ?
           "before:w-[30%] py-2 before:bg-gradient-to-r from-dark-primary via-dark-accent to-dark-text before:animate-spin-slow-5 cursor-pointer tracking-widest font-bold text-dark-accent"
         :
           "before:w-[50%] py-1 before:bg-white text-dark-text"
         }
       `}
-      onClick={() => {
-        gsap.to(window, { duration: 2, scrollTo: { y: href, offsetY: 150 }, ease: "circ.out"});
-      }}
+      onClick={handleNavigate}
     >
       {children}
     </div>
@@ -124,6 +165,7 @@ const Navbar = () => {
         <NavLink href="#about">About</NavLink>
         <NavLink href="#skills">Skills</NavLink>
         <NavLink href="#experience">Experience</NavLink>
+        <RouteLink href="/blog">Blog</RouteLink>
       </div>
       <div className="w-28 hidden md:flex items-center justify-center">
         <ContactLink href="#contact">Contact</ContactLink>
@@ -143,6 +185,7 @@ const Navbar = () => {
           <NavLink href="#about">About</NavLink>
           <NavLink href="#skills">Skills</NavLink>
           <NavLink href="#experience">Experience</NavLink>
+          <RouteLink href="/blog">Blog</RouteLink>
           <div className="border-2 border-white px-3 rounded-md">
             <NavLink href="#contact">Contact</NavLink>
           </div>

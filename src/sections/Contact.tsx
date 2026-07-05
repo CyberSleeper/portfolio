@@ -58,9 +58,9 @@ const ContactForm = () => {
     e.preventDefault()
     if (name && email && message) {
       setIsLoading(true)
-      const serviceId = "default_service";
-      const templateId = "template_mzrslqd";
-      const publicKey = "nxb5Ffrs9zY0zgHFI";
+      const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? "default_service";
+      const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "template_mzrslqd";
+      const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "nxb5Ffrs9zY0zgHFI";
       emailjs.sendForm(serviceId, templateId, e.currentTarget, publicKey)
       .then((result) => {
         setToastMessage("Message sent successfully!")

@@ -36,7 +36,7 @@ function Light(props: JSX.IntrinsicElements['mesh']) {
     return () => {
       window.removeEventListener('mousemove', updateMousePosition)
     }
-  }, [window])
+  }, [])
 
   return (
     <mesh>
@@ -85,7 +85,7 @@ function Model({ isMobile }: { isMobile: boolean }) {
     return () => {
       window.removeEventListener('mousemove', updateMousePosition)
     }
-  }, [window])
+  }, [gltf.scene])
 
   // Rotate model
   // useFrame((state, delta) => (gltf.scene.rotation.y += 0.01));

@@ -14,7 +14,7 @@ export function ThemeProvider(props: any) {
       setDark(true);
       document.documentElement.classList.add("dark");
     }
-  }, [dark]);
+  }, []);
 
   const toggle = () => {
     if (document.documentElement.classList.contains("dark")) {
